@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Bray Electric LLC — Exact Brand Design Tokens (Extracted from brayelectricfl.com)
+   Primary:   #E86439 (Brand Orange)
+   Secondary: #196C2B (Brand Forest Green)
+   Ink:       #231F20 / #333333
+   Dark:      #0C1115 (Footer & Deep Contrast Sections)
+   Accent:    #61CE70 (Status / Availability Indicator)
+   ========================================================================== */
+
+:root {
+  --brand-orange: #E86439;
+  --brand-orange-pill: #F26430;
+  --brand-orange-hover: #D94F1F;
+  --brand-orange-deep: #B83E14;
+  --brand-orange-tint: #FFF3EE;
+
+  --brand-green: #196C2B;
+  --brand-green-dark: #12501F;
+  --brand-green-tint: #ECF6EE;
+  --brand-accent: #61CE70;
+
+  --ink-primary: #231F20;
+  --ink-body: #333333;
+  --ink-muted: #5C6268;
+  --ink-subtle: #777777;
+
+  --surface-white: #FFFFFF;
+  --surface-offwhite: #FDFDFD;
+  --surface-light: #F7F7F7;
+  --surface-band: #E9E9E9;
+  --surface-dark: #0C1115;
+  --surface-dark-elevated: #151C22;
+  --border-subtle: #E2E4E6;
+}
+
+@theme inline {
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-pill: var(--brand-orange-pill);
+  --color-brand-orange-hover: var(--brand-orange-hover);
+  --color-brand-orange-deep: var(--brand-orange-deep);
+  --color-brand-orange-tint: var(--brand-orange-tint);
+
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-green-tint: var(--brand-green-tint);
+  --color-brand-accent: var(--brand-accent);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-surface-white: var(--surface-white);
+  --color-surface-offwhite: var(--surface-offwhite);
+  --color-surface-light: var(--surface-light);
+  --color-surface-band: var(--surface-band);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+
+  --font-display: var(--font-vipnagorgialla), "Arial Black", sans-serif;
+  --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Display typography utility matching Vipnagorgialla Bold Italic heritage */
+.font-display-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Signature Bray Electric angular geometric band cut */
+.bray-angle-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 24% 100%, 0 calc(100% - 22px));
+}
+
+@media (min-width: 768px) {
+  .bray-angle-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 24% 100%, 0 calc(100% - 34px));
+  }
+}
+
+/* Subtle faceted geometric pattern reminiscent of Bray Electric's orange.png */
+.bray-orange-facets {
+  background-color: var(--brand-orange);
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(240deg, rgba(12, 17, 21, 0.14) 0%, rgba(12, 17, 21, 0) 55%),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 48px,
+      transparent 48px,
+      transparent 96px
+    );
+}
+
+.bray-green-facets {
+  background-color: var(--brand-green);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(315deg, rgba(12, 17, 21, 0.22) 0%, rgba(12, 17, 21, 0) 60%);
+}
+
+/* Pulse ring for signature Call Us pill */
+@keyframes bray-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 100, 57, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(232, 100, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 100, 57, 0);
+  }
+}
+
+.bray-call-pulse {
+  animation: bray-pulse-ring 2.6s ease-out infinite;
+}
+
+/* Accessible focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bray-call-pulse {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Type scale + section rhythm (public site). Utilities still override these.
+   ========================================================================== */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-site {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: clamp(1rem, 0.4rem + 2.2vw, 2rem);
+  }
+
+  .section {
+    padding-block: clamp(3.5rem, 2.4rem + 4.4vw, 6.5rem);
+  }
+  .section-tight {
+    padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  }
+
+  .prose-width {
+    max-width: 65ch;
+  }
+
+  /* Headings: display face, fluid size, consistent leading */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    font-size: clamp(2rem, 1.35rem + 2.9vw, 3.5rem);
+    line-height: 1.06;
+  }
+  .h-page {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+    line-height: 1.08;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.015em;
+    font-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
+    line-height: 1.14;
+  }
+  .h-card {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.015em;
+    font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.35rem);
+    line-height: 1.2;
+  }
+  .lead {
+    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.2rem);
+    line-height: 1.65;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .btn-label {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
